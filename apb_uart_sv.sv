@@ -22,6 +22,7 @@ module apb_uart_sv
     input  logic                      PWRITE,
     input  logic                      PSEL,
     input  logic                      PENABLE,
+    //251210 added
     input  logic               [ 2:0] PPROT,
     output logic               [31:0] PRDATA,
     output logic                      PREADY,
