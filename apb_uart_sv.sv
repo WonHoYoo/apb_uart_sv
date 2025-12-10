@@ -22,6 +22,7 @@ module apb_uart_sv
     input  logic                      PWRITE,
     input  logic                      PSEL,
     input  logic                      PENABLE,
+    input  logic               [ 2:0] PPROT,
     output logic               [31:0] PRDATA,
     output logic                      PREADY,
     output logic                      PSLVERR,
@@ -211,7 +212,8 @@ module apb_uart_sv
         regs_n[LSR][5] = ~ (|tx_elements); // fifo is empty
         regs_n[LSR][6] = tx_ready & ~ (|tx_elements); // shift register and fifo are empty
 
-        if (PSEL && PENABLE && PWRITE)
+	//20251210 ONLY SECURE ACCESS AVAILABLE
+        if (PSEL && PENABLE && PWRITE && !PPROT[1])
         begin
             case (register_adr)
 
@@ -261,7 +263,8 @@ module apb_uart_sv
         fifo_rx_ready = 1'b0;
         clr_int      = 4'b0;
 
-        if (PSEL && PENABLE && !PWRITE)
+	//20251210 ONLY SECURE ACCESS AVAILABLE
+        if (PSEL && PENABLE && !PWRITE && !PPROT[1])
         begin
             case (register_adr)
                 RBR: // either RBR or DLL
